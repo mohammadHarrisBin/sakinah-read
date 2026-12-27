@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sakinah Read — banner</title>
+<style>
+  @font-face { font-family: "Amiri Quran"; src: url("../fonts/AmiriQuran-Regular.ttf") format("truetype"); font-weight: 400; }
+  @font-face { font-family: "Newsreader"; src: url("../fonts/Newsreader-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-style: normal; }
+  @font-face { font-family: "Newsreader"; src: url("../fonts/Newsreader-wght-italic.woff2") format("woff2"); font-weight: 200 800; font-style: italic; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 640px; overflow: hidden; background: #f6f0e4; }
+  body { font-family: "Newsreader", Georgia, serif; color: #26221c; }
+  .banner { position: relative; display: grid; grid-template-columns: 1fr 500px; gap: 40px; width: 1280px; height: 640px; padding: 56px 64px 52px 72px; }
+  .banner::before { content: ""; position: absolute; inset: 22px; border: 1px solid #d9cdb8; border-radius: 6px; pointer-events: none; }
+  .left { display: flex; flex-direction: column; justify-content: center; padding-left: 8px; }
+  .brand { display: flex; align-items: baseline; gap: 12px; margin-bottom: 30px; }
+  .brand-ar { font-family: "Amiri Quran", serif; font-size: 34px; line-height: 1.5; color: #96733a; }
+  .brand-en { font-size: 25px; font-weight: 600; letter-spacing: -0.01em; }
+  h1 { font-size: 54px; font-weight: 500; line-height: 1.08; letter-spacing: -0.022em; max-width: 600px; }
+  .sub { margin-top: 20px; font-size: 23px; line-height: 1.45; color: #5c5448; max-width: 560px; }
+  .meta { margin-top: 22px; font-size: 13.5px; font-weight: 600; letter-spacing: 0.115em; text-transform: uppercase; color: #234439; white-space: nowrap; }
+  .privacy { margin-top: 26px; display: inline-flex; align-items: center; gap: 10px; font-size: 18px; color: #26221c; }
+  .privacy::before { content: ""; width: 26px; height: 2px; background: #2f5b4f; }
+  .right { display: flex; align-items: center; }
+  .card { width: 100%; padding: 34px 34px 30px; background: #fcf9f2; border: 1px solid #e3d9c8; border-radius: 22px; box-shadow: 0 1px 2px rgba(60,45,20,.05), 0 26px 50px -30px rgba(60,45,20,.4); text-align: center; }
+  .card-label { font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #234439; }
+  .ar { margin-top: 18px; font-family: "Amiri Quran", serif; font-size: 46px; line-height: 2.05; text-align: center; white-space: nowrap; }
+  .mark { color: #234439; margin-right: 0.1em; }
+  .tr { margin-top: 8px; font-size: 18px; font-style: italic; color: #5c5448; }
+  .rule { width: 38px; height: 1px; background: #cdc0a9; margin: 20px auto 16px; }
+  .en { font-size: 20px; line-height: 1.45; color: #26221c; }
+  .row { display: flex; gap: 10px; margin-top: 26px; }
+  .pill { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 46px; border-radius: 999px; font-size: 16px; font-weight: 600; }
+  .pill-primary { background: #2f5b4f; color: #fcf9f2; }
+  .pill-outline { border: 1px solid #cdc0a9; color: #26221c; }
+  .tri { width: 0; height: 0; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid currentColor; display: inline-block; }
+  .orn { display: flex; align-items: center; justify-content: center; gap: 9px; margin-bottom: 18px; }
+  .orn span { width: 34px; height: 1px; background: #cdc0a9; }
+  .orn i { width: 6px; height: 6px; background: #96733a; transform: rotate(45deg); }
+</style>
+</head>
+<body>
+  <div class="banner">
+    <div class="left">
+      <div class="brand"><span class="brand-ar" lang="ar" dir="rtl">سكينة</span><span class="brand-en">Sakinah Read</span></div>
+      <h1>A quiet place to practise reading the Quran aloud.</h1>
+      <p class="sub">Listen to a verse. Read it aloud with a soft timer. Move on when you are ready.</p>
+      <p class="meta">Al-Fatihah and Juz 'Amma · 571 verses · Free · Works offline</p>
+      <p class="privacy">Nothing you read, record or tap leaves your device.</p>
+    </div>
+    <div class="right">
+      <div class="card">
+        <div class="orn"><span></span><i></i><span></span></div>
+        <p class="card-label">Surah 112 · Al-Ikhlas · Verse 1 of 4</p>
+        <p class="ar" lang="ar" dir="rtl">قُلْ هُوَ ٱللَّهُ أَحَدٌ <span class="mark">&#x06DD;١</span></p>
+        <p class="tr" lang="en">Qul huwallāhu aḥad</p>
+        <div class="rule"></div>
+        <p class="en" lang="en">Say, “He is God, the One.</p>
+        <div class="row">
+          <span class="pill pill-primary"><span class="tri"></span>Listen</span>
+          <span class="pill pill-outline">Read it myself · 20 seconds</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
