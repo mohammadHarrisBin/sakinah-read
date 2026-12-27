@@ -1,0 +1,62 @@
+name: Import staged files
+
+on:
+  push:
+    paths:
+      - '.assets/manifest.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download, verify and unpack
+        run: |
+          python3 - <<'PY'
+          import hashlib, io, json, os, tarfile, urllib.request
+
+          with open('.assets/manifest.json', encoding='utf-8') as fh:
+              manifest = json.load(fh)
+
+          for item in manifest['archives']:
+              req = urllib.request.Request(item['url'], headers={'User-Agent': 'sakinah-read-import/1.0'})
+              with urllib.request.urlopen(req, timeout=180) as res:
+                  data = res.read()
+              digest = hashlib.sha256(data).hexdigest()
+              if digest != item['sha256']:
+                  raise SystemExit('Checksum mismatch for %s: got %s' % (item['url'], digest))
+              print('Fetched %s (%d bytes), checksum ok' % (item['url'], len(data)))
+              with tarfile.open(fileobj=io.BytesIO(data), mode='r:gz') as tar:
+                  for member in tar.getmembers():
+                      name = member.name[2:] if member.name.startswith('./') else member.name
+                      if not member.isfile():
+                          continue
+                      if name.startswith('/') or '..' in name.split('/'):
+                          continue
+                      if name.startswith('.github/') or name.startswith('.assets/'):
+                          continue
+                      target = os.path.join('.', name)
+                      os.makedirs(os.path.dirname(target) or '.', exist_ok=True)
+                      with open(target, 'wb') as out:
+                          out.write(tar.extractfile(member).read())
+                      print('  wrote ' + name)
+
+          os.remove('.assets/manifest.json')
+          PY
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing to commit"
+            exit 0
+          fi
+          git commit -m "Add Sakinah Read site files"
+          git push
